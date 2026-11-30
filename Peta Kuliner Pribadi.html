@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peta Kuliner Pribadi</title>
+<style>
+:root{--bg:#faf7f2;--sf:#fff;--tx:#2b2520;--mu:#7a6f64;--bd:#e6ded3;--ac:#d9531e;--ok:#2e9e5b;--mid:#e0a526;--bad:#d64545;--wish:#5b7fd6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1815;--sf:#26221e;--tx:#f1ebe3;--mu:#a99d90;--bd:#3a342d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1815;--sf:#26221e;--tx:#f1ebe3;--mu:#a99d90;--bd:#3a342d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{display:grid;grid-template-columns:360px 1fr;height:100%}
+aside{display:flex;flex-direction:column;border-right:1px solid var(--bd);background:var(--sf);min-height:0}
+header{padding:12px 14px;border-bottom:1px solid var(--bd)}
+h1{font-size:17px;margin:0 0 8px}
+.tabs{display:flex;gap:4px;padding:8px 14px 0}
+.tabs button{flex:1;border:0;background:none;padding:7px;color:var(--mu);border-bottom:2px solid transparent;cursor:pointer;font:inherit}
+.tabs .on{color:var(--ac);border-color:var(--ac);font-weight:600}
+.pane{flex:1;overflow:auto;padding:12px 14px}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:7px 9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg)}
+textarea{resize:vertical;min-height:48px}
+.btn{border:1px solid var(--bd);background:var(--sf);border-radius:8px;padding:7px 11px;cursor:pointer}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.s{padding:4px 8px;font-size:12px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:0}.row>.btn{flex:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.item{padding:10px;border:1px solid var(--bd);border-radius:10px;margin-bottom:8px;cursor:pointer;background:var(--bg)}
+.item:hover{border-color:var(--ac)}
+.mu{color:var(--mu);font-size:12px}
+.tag{display:inline-block;background:var(--bd);border-radius:20px;padding:1px 8px;font-size:11px;margin:2px 3px 0 0}
+.bdg{font-size:11px;padding:1px 7px;border-radius:20px;color:#fff;white-space:nowrap}
+.b1{background:var(--ok)}.b2{background:var(--mid)}.b3{background:var(--bad)}
+#mapw{position:relative;overflow:hidden;min-height:0;background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:64px 64px;cursor:grab;touch-action:none}
+#mapw.pick{cursor:crosshair;outline:3px solid var(--ac);outline-offset:-3px}
+.pin{position:absolute;width:26px;height:26px;margin:-26px 0 0 -13px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px #0005;cursor:pointer}
+.pin.w{background:var(--wish)}.pin.g{background:var(--ok)}.pin.m{background:var(--mid)}.pin.r{background:var(--bad)}.pin.d{background:var(--ac);animation:b .8s infinite alternate}
+@keyframes b{to{margin-top:-34px}}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px}
+.leg{position:absolute;left:10px;bottom:10px;background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:6px 9px;font-size:11px}
+.leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 3px 0 6px}
+#card{position:absolute;left:10px;right:10px;bottom:48px;max-width:430px;max-height:70%;overflow:auto;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:14px;box-shadow:0 8px 28px #0004;display:none}
+.scores{display:flex;gap:10px;margin:8px 0}.scores div{flex:1;background:var(--bg);border-radius:10px;padding:8px;text-align:center}
+.scores b{font-size:20px;display:block}
+#modal{position:fixed;inset:0;background:#0007;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px;z-index:9}
+#modal .box{background:var(--sf);border-radius:14px;padding:16px;width:100%;max-width:620px}
+fieldset{border:1px solid var(--bd);border-radius:10px;margin:10px 0;padding:10px}legend{font-weight:600;padding:0 6px}
+label.c{display:inline-flex;gap:4px;align-items:center;margin:2px 10px 2px 0;width:auto}label.c input{width:auto}
+.mrow{border:1px dashed var(--bd);border-radius:10px;padding:8px;margin-bottom:8px}
+.th{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--bd)}
+.ths{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+@media(max-width:760px){#app{grid-template-columns:1fr;grid-template-rows:55% 45%}aside{order:2;border-right:0;border-top:1px solid var(--bd)}#mapw{order:1}}
+</style></head><body>
+<div id="app">
+<aside>
+<header><h1>🍜 Peta Kuliner Pribadi</h1>
+<div class="row"><input id="q" placeholder="Cari tempat, menu, atau #tag…"><button class="btn p" id="add">+ Tempat</button></div></header>
+<div class="tabs"><button data-t="places" class="on">Tempat</button><button data-t="menus">Cari Menu</button><button data-t="lists">Daftar</button></div>
+<div class="pane" id="pane"></div>
+</aside>
+<div id="mapw"><div id="pins"></div>
+<div class="zoom"><button class="btn" id="zi">＋</button><button class="btn" id="zo">－</button><button class="btn" id="gps" title="Lokasi saya">◎</button></div>
+<div class="leg"><i style="background:var(--wish)"></i>Wishlist<i style="background:var(--ok)"></i>≥4<i style="background:var(--mid)"></i>3–4<i style="background:var(--bad)"></i>&lt;3</div>
+<div id="card"></div></div>
+</div>
+<div id="modal"><div class="box" id="mbox"></div></div>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rp=n=>"Rp"+Number(n).toLocaleString("id-ID"),FAC=["QRIS","Tunai","Parkir","Wi-Fi","Colokan","Dine-in","Takeaway"],CAT=["Makanan Berat","Minuman","Camilan"],BAD=["","Wajib Pesan","Lumayan","Jangan Pesan Lagi"];
+let D={places:[],lists:[]},V={lat:0.5071,lng:101.4478,z:14},tab="places",sel=null,pick=null,draft=null;
+try{D=JSON.parse(localStorage.getItem("pkp")||"null")||D}catch(e){}
+if(!D.places.length&&!D.seeded){D.seeded=1;D.places=[{id:"s1",name:"Mie Ayam Contoh",lat:0.5095,lng:101.4501,status:"tried",rating:4.5,fac:["Tunai","Parkir","Dine-in"],ramai:"12.00–13.00",desc:"Warung sederhana, kuah gurih.",pros:"Porsi besar",cons:"Panas",tags:["HiddenGem","TanggalTua"],priv:false,visits:["2026-11-02"],menus:[{n:"Mie Ayam",cat:CAT[0],price:15000,r:5,porsi:"Besar",note:"Gurih",cons:"",badge:1},{n:"Es Teh",cat:CAT[1],price:4000,r:3.5,porsi:"Sedang",note:"",cons:"Agak manis",badge:2}]},{id:"s2",name:"Kafe Wishlist Nugas",lat:0.5040,lng:101.4430,status:"wish",rating:0,fac:["Wi-Fi","Colokan"],ramai:"",desc:"Katanya nyaman.",pros:"",cons:"",tags:["Nugas"],priv:false,visits:[],menus:[]}]}
+let RO=0;const BASE="https://claude.ai/artifact/AWNWDgYrgn9YaiQGoP4eJz";
+const save=()=>{if(RO)return;try{localStorage.setItem("pkp",JSON.stringify(D))}catch(e){alert("Penyimpanan browser penuh: kurangi jumlah foto.")}};
+let PH=[];const phh=()=>PH.map((d,i)=>`<img class="th" data-i="${i}" title="Klik untuk hapus" src="${d}">`).join(""),phr=()=>{$("#pht").innerHTML=phh()};
+const shrink=(f,cb)=>{if(!f)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",0.6))};im.src=fr.result};fr.readAsDataURL(f)};
+const avg=p=>{const a=p.menus.filter(m=>m.r>0);return a.length?a.reduce((s,m)=>s+m.r,0)/a.length:0};
+const rng=p=>{const a=p.menus.map(m=>+m.price).filter(x=>x>0);return a.length?[Math.min(...a),Math.max(...a)]:null};
+const rngT=p=>{const r=rng(p);return r?(r[0]==r[1]?rp(r[0]):rp(r[0])+" – "+rp(r[1])):"Harga belum diisi"};
+const gmaps=p=>`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+const stars=n=>n?"★ "+Number(n).toFixed(1):"–";
+/* projection */
+const W=(la,ln,z)=>{const S=256*2**z,s=Math.sin(la*Math.PI/180);return{x:(ln+180)/360*S,y:(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*S}};
+const UW=(x,y,z)=>{const S=256*2**z;return{lng:x/S*360-180,lat:Math.atan(Math.sinh(Math.PI*(1-2*y/S)))*180/Math.PI}};
+const mw=$("#mapw");
+function draw(){const r=mw.getBoundingClientRect(),c=W(V.lat,V.lng,V.z);mw.style.backgroundPosition=`${-c.x+r.width/2}px ${-c.y+r.height/2}px`;
+const ids=new Set(filtered().map(p=>p.id));let h="";
+const add=(p,cls)=>{const q=W(p.lat,p.lng,V.z);const x=q.x-c.x+r.width/2,y=q.y-c.y+r.height/2;if(x<-40||y<-40||x>r.width+40||y>r.height+40)return;h+=`<div class="pin ${cls}" style="left:${x}px;top:${y}px" data-id="${p.id||""}" title="${E(p.name)}"></div>`};
+D.places.forEach(p=>{if(ids.has(p.id))add(p,p.status=="wish"?"w":p.rating>=4?"g":p.rating>=3?"m":"r")});
+if(draft)add(draft,"d");$("#pins").innerHTML=h}
+function pos(e){const r=mw.getBoundingClientRect(),c=W(V.lat,V.lng,V.z);return UW(c.x+e.clientX-r.left-r.width/2,c.y+e.clientY-r.top-r.height/2,V.z)}
+let drag=null;
+mw.onpointerdown=e=>{if(e.target.closest("#card,.zoom"))return;drag={x:e.clientX,y:e.clientY,m:0,t:e.target,pk:pick};if(pick){const p=pos(e);draft={...draft,lat:p.lat,lng:p.lng};draw()}mw.setPointerCapture(e.pointerId)};
+mw.onpointermove=e=>{if(!drag)return;if(drag.pk){const p=pos(e);draft.lat=p.lat;draft.lng=p.lng;draw();return}const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)drag.m=1;if(drag.m){const c=W(V.lat,V.lng,V.z),n=UW(c.x-dx,c.y-dy,V.z);V.lat=n.lat;V.lng=n.lng;drag.x=e.clientX;drag.y=e.clientY;draw()}};
+mw.onpointerup=e=>{if(!drag)return;const d=drag;drag=null;if(d.pk){const p=pos(e);draft={...draft,lat:+p.lat.toFixed(6),lng:+p.lng.toFixed(6)};pick=null;mw.classList.remove("pick");openForm(draft.id,{...(D.places.find(x=>x.id==draft.id)||{}),...draft});return}if(d.m)return;const pn=d.t.closest&&d.t.closest(".pin");
+if(pick){const p=pos(e);draft={...(draft||{}),lat:+p.lat.toFixed(6),lng:+p.lng.toFixed(6)};pick=null;mw.classList.remove("pick");openForm(draft.id,draft)}
+else if(pn&&pn.dataset.id)show(pn.dataset.id);else{$("#card").style.display="none"}};
+mw.onwheel=e=>{e.preventDefault();V.z=Math.min(19,Math.max(3,V.z+(e.deltaY<0?1:-1)));draw()};
+$("#zi").onclick=()=>{V.z=Math.min(19,V.z+1);draw()};$("#zo").onclick=()=>{V.z=Math.max(3,V.z-1);draw()};
+const gps=cb=>{const no=e=>alert((e&&e.code==1?"Akses lokasi ditolak atau diblokir untuk halaman ini.":"GPS gagal"+(e&&e.message?": "+e.message:"."))+"\n\nAlternatif: di Google Maps tekan lama titik lokasi, salin koordinatnya, lalu tempel di kolom koordinat pada form tempat.");try{if(!navigator.geolocation)return no();navigator.geolocation.getCurrentPosition(p=>cb(p.coords.latitude,p.coords.longitude),no,{timeout:15000,maximumAge:60000})}catch(e){no(e)}};
+const parseLL=s=>{let m=s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||s.match(/(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)/);if(!m)return null;const a=+m[1],b=+m[2];return Math.abs(a)<=90&&Math.abs(b)<=180?[a,b]:null};
+$("#gps").onclick=()=>gps((a,b)=>{V.lat=a;V.lng=b;V.z=16;draw()});
+/* filters */
+const F={min:0,max:0,fac:"",tag:""};
+function filtered(){const q=$("#q").value.trim().toLowerCase().replace(/^#/,"");
+return D.places.filter(p=>{if(q&&!(p.name+" "+p.tags.join(" ")+" "+p.menus.map(m=>m.n).join(" ")).toLowerCase().includes(q))return false;
+if(F.min&&(p.status=="wish"||p.rating<F.min))return false;if(F.max){const r=rng(p);if(!r||r[0]>F.max)return false}
+if(F.fac&&!p.fac.includes(F.fac))return false;if(F.tag&&!p.tags.includes(F.tag))return false;return true})}
+function render(){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==tab));
+const P=$("#pane");
+if(tab=="places"){const tags=[...new Set(D.places.flatMap(p=>p.tags))],L=filtered();
+P.innerHTML=`<div class="grid2"><select id="fmin"><option value="0">Rating min: semua</option>${[3,3.5,4,4.5].map(n=>`<option ${F.min==n?"selected":""}>${n}</option>`).join("")}</select>
+<input id="fmax" type="number" placeholder="Budget maks (Rp)" value="${F.max||""}"><select id="ffac"><option value="">Fasilitas: semua</option>${FAC.map(f=>`<option ${F.fac==f?"selected":""}>${f}</option>`).join("")}</select>
+<select id="ftag"><option value="">Tag: semua</option>${tags.map(t=>`<option ${F.tag==t?"selected":""}>${E(t)}</option>`).join("")}</select></div>
+<button class="btn p" id="rnd" style="width:100%;margin:10px 0">🎲 Bingung Mau Makan Apa?</button>
+<div class="mu" style="margin-bottom:6px">${L.length} tempat</div>`+L.map(p=>`<div class="item" data-id="${p.id}"><b>${E(p.name)}</b> ${p.status=="wish"?'<span class="bdg" style="background:var(--wish)">Wishlist</span>':'<span class="mu">'+stars(p.rating)+'</span>'}${p.priv?' 🔒':''}<div class="mu">${rngT(p)}${avg(p)?" · menu "+stars(avg(p)):""}</div>${p.tags.map(t=>`<span class="tag">#${E(t)}</span>`).join("")}</div>`).join("")||'<div class="mu">Belum ada tempat. Klik “+ Tempat”.</div>';
+$("#fmin").onchange=e=>{F.min=+e.target.value;render();draw()};$("#fmax").onchange=e=>{F.max=+e.target.value;render();draw()};$("#ffac").onchange=e=>{F.fac=e.target.value;render();draw()};$("#ftag").onchange=e=>{F.tag=e.target.value;render();draw()};
+$("#rnd").onclick=()=>{const c=filtered().filter(p=>p.status=="wish"||p.rating>=(F.min||0));if(!c.length)return alert("Tidak ada tempat yang cocok dengan filter.");const p=c[Math.random()*c.length|0];V.lat=p.lat;V.lng=p.lng;V.z=16;draw();show(p.id)}}
+if(tab=="menus"){const q=$("#q").value.trim().toLowerCase();let rows=[];D.places.forEach(p=>p.menus.forEach(m=>{if(!q||m.n.toLowerCase().includes(q))rows.push([p,m])}));rows.sort((a,b)=>b[1].r-a[1].r);
+P.innerHTML=`<div class="mu" style="margin-bottom:8px">${q?`Membandingkan “${E(q)}” di semua tempat`:"Ketik nama menu di kotak pencarian untuk membandingkan."}</div>`+rows.map(([p,m])=>`<div class="item" data-id="${p.id}"><b>${E(m.n)}</b> <span class="mu">${stars(m.r)}</span> ${m.badge?`<span class="bdg b${m.badge}">${BAD[m.badge]}</span>`:""}<div>${rp(m.price)} · porsi ${E(m.porsi||"–")}</div><div class="mu">@ ${E(p.name)}</div></div>`).join("")}
+if(tab=="lists"){P.innerHTML=`<div class="row"><input id="ln" placeholder="Nama daftar, mis. Top 5 Ayam Geprek"><button class="btn p" id="lc">Buat</button></div><div class="mu" style="margin:6px 0">Tambahkan tempat ke daftar lewat kartu tempat. Hanya tempat Public yang ikut dibagikan.</div>`+D.lists.map(l=>{const ps=l.ids.map(i=>D.places.find(p=>p.id==i)).filter(Boolean);return`<div class="item" style="cursor:default"><b>${E(l.name)}</b> <span class="mu">(${ps.filter(p=>!p.priv).length} publik / ${ps.length})</span>${ps.map(p=>`<div data-id="${p.id}" class="mu" style="cursor:pointer">• ${E(p.name)}${p.priv?" 🔒":""}</div>`).join("")}<div class="row" style="margin-top:6px"><button class="btn s" data-pb="${l.id}">${l.pub?"Perbarui link":"🌐 Buat link"}</button><button class="btn s" data-cp="${l.id}">Salin teks</button><button class="btn s" data-dl="${l.id}">Hapus</button></div>${l.pub?`<input readonly onclick="this.select()" value="${BASE}#${l.id}" style="margin-top:6px">`:""}</div>`}).join("");
+$("#lc").onclick=()=>{const n=$("#ln").value.trim();if(n){D.lists.push({id:"l"+Date.now(),name:n,ids:[]});save();render()}};
+P.querySelectorAll("[data-pb]").forEach(b=>b.onclick=async()=>{const l=D.lists.find(x=>x.id==b.dataset.pb);b.disabled=true;b.textContent="Menyimpan…";try{const db=await claude.use("db");if(!db)throw 0;const ps=l.ids.map(i=>D.places.find(p=>p.id==i)).filter(p=>p&&!p.priv).map(p=>({...p,photos:[],visits:[],menus:p.menus.map(m=>({...m,photo:""}))}));await db.doc("shared/"+l.id).set({name:l.name,places:ps,at:Date.now()});l.pub=1;save();render()}catch(e){b.disabled=false;b.textContent="Gagal, coba lagi"}});
+P.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>{const l=D.lists.find(x=>x.id==b.dataset.cp);const t=l.name+"\n"+l.ids.map(i=>D.places.find(p=>p.id==i)).filter(p=>p&&!p.priv).map((p,i)=>`${i+1}. ${p.name} (${stars(p.rating)}, ${rngT(p)})\n   ${gmaps(p)}`).join("\n");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>b.textContent="Tersalin ✓",()=>{prompt("Salin teks:",t)})});
+P.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>{if(b.dataset.s){D.lists=D.lists.filter(x=>x.id!=b.dataset.dl);save();render()}else{b.dataset.s=1;b.textContent="Yakin?"}})}
+P.querySelectorAll(".item[data-id],[data-id].mu").forEach(el=>el.onclick=()=>{const p=D.places.find(x=>x.id==el.dataset.id);if(p){V.lat=p.lat;V.lng=p.lng;if(V.z<15)V.z=15;draw();show(p.id)}})}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+$("#q").oninput=()=>{if(tab=="lists")tab="places";render();draw()};
+/* card */
+function show(id){sel=id;const p=D.places.find(x=>x.id==id),c=$("#card");if(!p)return;const best=p.menus.filter(m=>m.badge==1).slice(0,2);
+c.style.display="block";c.innerHTML=`<div class="row"><b style="font-size:16px;flex:1">${E(p.name)}</b><button class="btn s" id="cx">✕</button></div>
+<div class="mu">${p.status=="wish"?"Wishlist":"Sudah dicoba"} · ${p.priv?"🔒 Private":"🌐 Public"}${p.ramai?" · ramai "+E(p.ramai):""}</div>
+<div class="scores"><div><b>${stars(p.rating)}</b><span class="mu">Rating tempat</span></div><div><b>${stars(avg(p))}</b><span class="mu">Rata-rata menu</span></div></div>
+<div>💰 ${rngT(p)}</div>${best.length?`<div style="margin:6px 0">${best.map(m=>`<span class="bdg b1">Wajib Pesan</span> ${E(m.n)} (${rp(m.price)})`).join("<br>")}</div>`:""}
+<div style="margin:4px 0">${p.fac.map(f=>`<span class="tag">${f}</span>`).join("")}${p.tags.map(t=>`<span class="tag">#${E(t)}</span>`).join("")}</div>
+${(p.photos||[]).length?`<div class="ths">${p.photos.map(d=>`<img class="th" src="${d}">`).join("")}</div>`:""}${p.desc?`<p>${E(p.desc)}</p>`:""}${p.pros?`<div>👍 ${E(p.pros)}</div>`:""}${p.cons?`<div>👎 ${E(p.cons)}</div>`:""}
+${p.menus.length?`<hr style="border:0;border-top:1px solid var(--bd)">`+p.menus.map(m=>`<div style="margin:6px 0">${m.photo?`<img class="th" style="float:right" src="${m.photo}">`:""}<b>${E(m.n)}</b> · ${rp(m.price)} · ${stars(m.r)} ${m.badge?`<span class="bdg b${m.badge}">${BAD[m.badge]}</span>`:""}<div class="mu">${E(m.cat)}${m.porsi?" · porsi "+E(m.porsi):""}${m.note?" · "+E(m.note):""}${m.cons?" · kurang: "+E(m.cons):""}</div></div>`).join(""):""}
+<div class="mu" style="margin-top:6px">Riwayat kunjungan: ${p.visits.length?p.visits.slice().sort().map(d=>new Date(d).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})).join(", "):"belum ada"}</div>
+<div class="row" style="margin-top:10px"><a class="btn p" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="${gmaps(p)}">Buka di Google Maps</a>${RO?"":`<button class="btn" id="cv">+ Kunjungan</button><button class="btn" id="ce">Edit</button>`}</div>
+${D.lists.length?`<div class="row" style="margin-top:8px"><select id="cl">${D.lists.map(l=>`<option value="${l.id}">${E(l.name)}</option>`).join("")}</select><button class="btn" id="ca">Tambah ke daftar</button></div>`:""}`;
+$("#cx").onclick=()=>c.style.display="none";if($("#ce"))$("#ce").onclick=()=>openForm(p.id,p);
+if($("#cv"))$("#cv").onclick=()=>{p.visits.push(new Date().toISOString().slice(0,10));save();show(id)};
+if($("#ca"))$("#ca").onclick=()=>{const l=D.lists.find(x=>x.id==$("#cl").value);if(!l.ids.includes(p.id))l.ids.push(p.id);save();$("#ca").textContent="Ditambahkan ✓"}}
+/* form */
+$("#add").onclick=()=>openForm(null,null);
+const mrow=m=>`<div class="mrow" data-ph="${m.photo||""}"><div class="grid2"><input class="mn" placeholder="Nama menu" value="${E(m.n)}"><select class="mc">${CAT.map(c=>`<option ${m.cat==c?"selected":""}>${c}</option>`).join("")}</select>
+<input class="mp" type="number" placeholder="Harga (Rp)" value="${m.price||""}"><input class="mr" type="number" step="0.5" min="0" max="5" placeholder="Rating 0–5" value="${m.r||""}">
+<input class="mo" placeholder="Porsi (kecil/sedang/besar)" value="${E(m.porsi)}"><select class="mb">${BAD.map((b,i)=>`<option value="${i}" ${m.badge==i?"selected":""}>${b||"Tanpa badge"}</option>`).join("")}</select></div>
+<input class="mt" style="margin-top:6px" placeholder="Catatan rasa" value="${E(m.note)}"><input class="mk" style="margin-top:6px" placeholder="Kekurangan menu" value="${E(m.cons)}"><div class="ths"><img class="mpv th" src="${m.photo||""}" style="${m.photo?"":"display:none"}"></div><input type="file" class="mf" accept="image/*" style="margin-top:6px"><button class="btn s" onclick="this.parentNode.remove()" style="margin-top:6px">Hapus menu</button></div>`;
+function openForm(id,p){p=p||{};if(p.lat==null){p.lat=V.lat;p.lng=V.lng}const ex=id&&D.places.find(x=>x.id==id);p={status:"tried",rating:"",fac:[],tags:[],menus:[],visits:[],name:"",ramai:"",desc:"",pros:"",cons:"",priv:false,...p};
+PH=[...(p.photos||[])];$("#modal").style.display="flex";$("#mbox").innerHTML=`<h3 style="margin:0 0 8px">${ex?"Edit":"Tambah"} tempat</h3>
+<input id="fn" placeholder="Nama tempat / warung" value="${E(p.name)}">
+<fieldset><legend>Lokasi</legend><div class="grid2"><input id="fla" type="number" step="any" value="${p.lat}"><input id="fln" type="number" step="any" value="${p.lng}"></div>
+<div class="row" style="margin-top:6px"><button class="btn s" id="fp">📍 Pilih di peta</button><button class="btn s" id="fg">◎ Pakai GPS</button></div>
+<div class="row" style="margin-top:6px"><input id="fpc" placeholder="Tempel koordinat, mis. 0.5071, 101.4478, atau link Google Maps"><button class="btn s" id="fpa">Terapkan</button></div><div class="mu">Tips: di Google Maps tekan lama sebuah titik, salin koordinatnya, lalu tempel di sini. Cocok untuk warung kaki lima yang belum terdaftar.</div></fieldset>
+<div class="grid2"><select id="fs"><option value="tried" ${p.status=="tried"?"selected":""}>Sudah dicoba</option><option value="wish" ${p.status=="wish"?"selected":""}>Wishlist</option></select>
+<input id="fr" type="number" step="0.5" min="0" max="5" placeholder="Rating tempat 0–5" value="${p.rating}"></div>
+<fieldset><legend>Fasilitas & info</legend>${FAC.map(f=>`<label class="c"><input type="checkbox" class="ff" value="${f}" ${p.fac.includes(f)?"checked":""}>${f}</label>`).join("")}<input id="fm" style="margin-top:6px" placeholder="Jam ramai, mis. 12.00–13.00" value="${E(p.ramai)}"></fieldset>
+<textarea id="fd" placeholder="Deskripsi umum">${E(p.desc)}</textarea>
+<div class="grid2" style="margin-top:6px"><input id="fpr" placeholder="Kelebihan" value="${E(p.pros)}"><input id="fc" placeholder="Kekurangan" value="${E(p.cons)}"></div>
+<input id="ft" style="margin-top:6px" placeholder="Tag dipisah koma: Pedas, Nugas, HiddenGem" value="${E(p.tags.join(", "))}">
+<fieldset><legend>Foto suasana & buku menu</legend><input type="file" id="fph" accept="image/*" multiple><div class="ths" id="pht">${phh()}</div><div class="mu">Klik foto untuk menghapusnya.</div></fieldset>
+<fieldset><legend>Menu</legend><div id="ml">${p.menus.map(mrow).join("")}</div><button class="btn s" id="mad">+ Tambah menu</button></fieldset>
+<label class="c"><input type="checkbox" id="fv" ${p.priv?"checked":""}>Private (tidak ikut dibagikan)</label>
+<div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" id="fx">Batal</button>${ex?'<button class="btn" id="fdel">Hapus</button>':""}<button class="btn p" id="fok">Simpan</button></div>`;
+const cur=()=>({id:id,lat:+$("#fla").value,lng:+$("#fln").value});
+$("#mad").onclick=()=>$("#ml").insertAdjacentHTML("beforeend",mrow({n:"",cat:CAT[0],price:"",r:"",porsi:"",note:"",cons:"",badge:0}));
+$("#fp").onclick=()=>{draft=cur();draft.name="";$("#modal").style.display="none";pick=1;mw.classList.add("pick");V.lat=draft.lat;V.lng=draft.lng;draw()};
+$("#fg").onclick=()=>gps((a,b)=>{$("#fla").value=a.toFixed(6);$("#fln").value=b.toFixed(6)});
+$("#fpa").onclick=()=>{const r=parseLL($("#fpc").value);if(!r)return alert("Koordinat tidak terbaca. Contoh: 0.5071, 101.4478 atau link Google Maps lengkap yang memuat @lat,lng.");$("#fla").value=r[0];$("#fln").value=r[1]};
+$("#fx").onclick=()=>{$("#modal").style.display="none";draft=null;draw()};
+if(ex)$("#fdel").onclick=e=>{if(e.target.dataset.s){D.places=D.places.filter(x=>x.id!=id);save();$("#fx").click();$("#card").style.display="none";render()}else{e.target.dataset.s=1;e.target.textContent="Yakin hapus?"}};
+$("#fok").onclick=()=>{const n=$("#fn").value.trim();if(!n)return alert("Nama tempat wajib diisi.");
+const menus=[...document.querySelectorAll(".mrow")].map(r=>({n:r.querySelector(".mn").value.trim(),cat:r.querySelector(".mc").value,price:+r.querySelector(".mp").value||0,r:+r.querySelector(".mr").value||0,porsi:r.querySelector(".mo").value,note:r.querySelector(".mt").value,cons:r.querySelector(".mk").value,badge:+r.querySelector(".mb").value,photo:r.dataset.ph||""})).filter(m=>m.n);
+const o={id:id||"p"+Date.now(),name:n,lat:+$("#fla").value,lng:+$("#fln").value,status:$("#fs").value,rating:+$("#fr").value||0,fac:[...document.querySelectorAll(".ff:checked")].map(x=>x.value),ramai:$("#fm").value,desc:$("#fd").value,pros:$("#fpr").value,cons:$("#fc").value,tags:$("#ft").value.split(",").map(t=>t.trim().replace(/^#/,"")).filter(Boolean),priv:$("#fv").checked,menus,photos:PH,visits:p.visits||[]};
+if(ex)Object.assign(ex,o);else D.places.push(o);save();draft=null;$("#modal").style.display="none";V.lat=o.lat;V.lng=o.lng;render();draw();show(o.id)}}
+$("#mbox").addEventListener("change",e=>{const t=e.target;if(t.classList.contains("mf")){const r=t.closest(".mrow");shrink(t.files[0],d=>{r.dataset.ph=d;const v=r.querySelector(".mpv");v.src=d;v.style.display="block"})}if(t.id=="fph"){[...t.files].forEach(f=>shrink(f,d=>{PH.push(d);phr()}))}});
+$("#mbox").addEventListener("click",e=>{if(e.target.matches("#pht .th")){PH.splice(+e.target.dataset.i,1);phr()}});
+addEventListener("resize",draw);render();draw();
+(async()=>{const m=location.hash.match(/^#(l\d+)$/);if(!m)return;const h=document.querySelector("h1");try{const db=await claude.use("db");const s=await db.doc("shared/"+m[1]).get();if(!s.exists)throw 0;const d=s.data();RO=1;D={places:d.places,lists:[]};$("#add").style.display="none";document.querySelector('[data-t="lists"]').style.display="none";h.textContent="📋 "+d.name;tab="places";const n=D.places.length;if(n){V.lat=D.places.reduce((a,p)=>a+p.lat,0)/n;V.lng=D.places.reduce((a,p)=>a+p.lng,0)/n}render();draw()}catch(e){h.textContent="Daftar tidak ditemukan atau belum dibuka untuk Anda"}})();
+</script></body></html>
